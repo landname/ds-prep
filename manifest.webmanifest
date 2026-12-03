@@ -1,7 +1,7 @@
 {
   "name": "DS Prep",
   "short_name": "DS Prep",
-  "description": "Unofficial data science interview practice: questions, cards and concept notes.",
+  "description": "Unofficial data science interview practice: quiz, questions with explanations, concept notes and mock interviews.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
