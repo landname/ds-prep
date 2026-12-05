@@ -1,9 +1,14 @@
 // Stores the app on the device so it opens without a connection.
 // The build stamp changes with every release, which is what tells the browser to fetch a new copy.
-const BUILD = "2026-12-03.6f05508";
+const BUILD = "2026-12-05.2c146df";
 const PREFIX = "ds-prep-";
 const CACHE = PREFIX + BUILD;
-const FILES = ["index.html", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
+const FILES = ["index.html", "manifest.webmanifest", "sqlworker.js", "pyworker.js",
+  "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
+// Python and SQLite come from these pinned addresses the first time code is run. Their files never change,
+// so they are kept in a store of their own that outlives app updates.
+const LIBS = ["https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "https://cdn.jsdelivr.net/npm/sql.js@1.17.0/dist/"];
+const LIB_CACHE = "code-libs-1";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -26,6 +31,15 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
+  if (LIBS.some((prefix) => request.url.startsWith(prefix))) {
+    event.respondWith(caches.open(LIB_CACHE).then((cache) =>
+      cache.match(request.url).then((hit) => hit ||
+        fetch(request.url, { mode: "cors", credentials: "omit" }).then((response) => {
+          if (response.ok) cache.put(request.url, response.clone());
+          return response;
+        }))));
+    return;
+  }
   if (new URL(request.url).origin !== self.location.origin) return;
   if (request.mode === "navigate") {
     // every way of opening the app gets the one stored page

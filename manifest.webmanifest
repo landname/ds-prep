@@ -1,7 +1,7 @@
 {
-  "name": "DS Prep",
-  "short_name": "DS Prep",
-  "description": "Unofficial data science interview practice: quiz, questions with explanations, concept notes and mock interviews.",
+  "name": "DS Intern Practice",
+  "short_name": "DS Practice",
+  "description": "Unofficial data science internship interview practice: quiz, questions with explanations, coding problems that run in the browser, concept notes and mock interviews.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
