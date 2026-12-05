@@ -1,6 +1,6 @@
 // Stores the app on the device so it opens without a connection.
 // The build stamp changes with every release, which is what tells the browser to fetch a new copy.
-const BUILD = "2026-12-05.ca9bac6";
+const BUILD = "2026-12-05.e062464";
 const PREFIX = "ds-prep-";
 const CACHE = PREFIX + BUILD;
 const FILES = ["index.html", "manifest.webmanifest", "sqlworker.js", "pyworker.js",
